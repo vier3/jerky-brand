@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171915">
+  <meta name="description" content="Big trail energy. Meet Switchback: slow-smoked, small-batch beef jerky for wherever the day takes you.">
+  <title>Switchback Jerky — Take the long way</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23e15b32' d='M24 2 46 14.5v19L24 46 2 33.5v-19z'/%3E%3Cpath fill='%23f3efe4' d='m9 30 9-14 6 9 5-7 10 12z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #171915;
+      --paper: #f3efe4;
+      --cream: #e9e3d4;
+      --orange: #e15b32;
+      --lime: #c3d66b;
+      --muted: #73746b;
+      --display: "Oswald", Impact, sans-serif;
+      --body: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .announcement {
+      background: var(--lime);
+      color: var(--ink);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .nav {
+      height: 82px;
+      padding: 0 6.5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper);
+      position: relative;
+      z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 40px; height: 40px; }
+    .brand-name { font: 700 25px/.9 var(--display); letter-spacing: .015em; }
+    .brand-name span { display: block; font: 700 9px/1.5 var(--body); letter-spacing: .25em; }
+    .nav-links { display: flex; align-items: center; gap: 35px; }
+    .nav-links a { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-actions { display: flex; align-items: center; gap: 20px; }
+    .cart-button, .menu-button {
+      background: none;
+      border: 0;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .cart-count { color: var(--orange); padding-left: 4px; }
+    .menu-button { display: none; font-size: 22px; }
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      background: var(--ink);
+      color: var(--paper);
+      overflow: hidden;
+    }
+    .hero-copy {
+      padding: 88px 8vw 84px 13%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 21px 0 17px;
+      font: 700 clamp(64px, 8.3vw, 112px)/.91 var(--display);
+      letter-spacing: -.025em;
+      text-transform: uppercase;
+    }
+    h1 em { color: var(--orange); font-style: normal; }
+    .hero-copy p { max-width: 370px; color: #d3d0c4; font-size: 15px; line-height: 1.75; }
+    .cta {
+      min-height: 52px;
+      padding: 0 25px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      border: 0;
+      background: var(--orange);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      transition: transform .2s, background .2s;
+    }
+    .cta:hover { background: #c94825; transform: translateY(-2px); }
+    .cta .arrow { font-size: 17px; }
+    .hero-note { margin-top: 24px; color: #a8a99d; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-art {
+      min-height: 610px;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 68% 69%, rgba(236,91,36,.78) 0, rgba(175,55,26,.42) 14%, transparent 39%),
+        radial-gradient(ellipse at 78% 79%, rgba(255,173,66,.42) 0, transparent 30%),
+        radial-gradient(ellipse at 74% 27%, rgba(113,111,85,.28) 0, transparent 43%),
+        linear-gradient(90deg, var(--ink) 0%, rgba(23,25,21,.14) 25%, rgba(23,25,21,.1) 100%),
+        linear-gradient(0deg, rgba(23,25,21,.35), transparent 55%),
+        linear-gradient(135deg, #47443a, #24251f 58%, #131511);
+    }
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,255,255,.025) 19px 20px);
+      mix-blend-mode: screen;
+    }
+    .hero-stamp {
+      position: absolute;
+      right: 9%;
+      top: 12%;
+      width: 110px;
+      height: 110px;
+      border: 1px solid rgba(243,239,228,.8);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      line-height: 1.6;
+      transform: rotate(12deg);
+    }
+    .hero-stamp strong { display: block; font: 600 26px/.9 var(--display); color: var(--lime); }
+    .side-label {
+      position: absolute;
+      bottom: 35px;
+      right: 8%;
+      color: rgba(255,255,255,.85);
+      font: 600 12px var(--display);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+    .ticker {
+      background: var(--orange);
+      color: white;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 13px 0;
+      font: 600 15px var(--display);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .ticker-track { display: inline-block; animation: ticker 26s linear infinite; }
+    .ticker span { padding: 0 27px; }
+    .ticker b { color: var(--lime); font-size: 18px; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    .section { padding: 100px 8%; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 42px; }
+    .section-heading h2 {
+      margin: 12px 0 0;
+      font: 600 clamp(42px, 5vw, 64px)/.98 var(--display);
+      text-transform: uppercase;
+      letter-spacing: -.01em;
+    }
+    .section-heading p { max-width: 315px; margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .products { background: var(--paper); }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .product-card { min-width: 0; }
+    .product-image {
+      height: 335px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: #dcd5c4;
+    }
+    .product-image::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.7), transparent 58%);
+    }
+    .product-card:nth-child(2) .product-image { background: #d6dac1; }
+    .product-card:nth-child(3) .product-image { background: #e6c6a9; }
+    .pack {
+      width: 166px;
+      height: 235px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 12px 12px;
+      color: var(--paper);
+      text-align: center;
+      background: #34372d;
+      clip-path: polygon(3% 0,97% 0,100% 4%,98% 97%,93% 100%,6% 99%,0 96%,2% 5%);
+      box-shadow: 10px 17px 24px rgba(32,27,19,.25);
+      transform: rotate(-4deg);
+      transition: transform .25s;
+    }
+    .product-card:nth-child(2) .pack { background: #69743b; transform: rotate(3deg); }
+    .product-card:nth-child(3) .pack { background: #9c4a2d; transform: rotate(-2deg); }
+    .product-card:hover .pack { transform: translateY(-7px) rotate(0); }
+    .pack::before, .pack::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; background: rgba(0,0,0,.2); }
+    .pack::before { top: 13px; }
+    .pack::after { bottom: 13px; }
+    .pack-logo { font: 700 20px/.9 var(--display); letter-spacing: .02em; }
+    .pack-sub { margin-top: 3px; font-size: 6px; font-weight: 700; letter-spacing: .2em; }
+    .pack-flavor { margin-top: 30px; font: 600 28px/.94 var(--display); text-transform: uppercase; }
+    .pack-flavor small { display: block; margin-top: 5px; font: 700 8px var(--body); letter-spacing: .18em; }
+    .pack-art { margin-top: auto; font-size: 31px; }
+    .pack-weight { margin-top: auto; font-size: 7px; font-weight: 700; letter-spacing: .14em; }
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 2;
+      padding: 8px 10px;
+      background: var(--lime);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .product-info { padding: 18px 2px 0; display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    .product-info h3 { margin: 0 0 5px; font: 600 24px var(--display); text-transform: uppercase; }
+    .product-info p { margin: 0; color: var(--muted); font-size: 11px; }
+    .product-price { padding-top: 3px; font-size: 13px; font-weight: 800; }
+    .add-button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px 15px;
+      border: 1px solid #bab8ac;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      transition: .2s;
+    }
+    .add-button:hover { border-color: var(--ink); background: var(--ink); color: white; }
+    .story {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0;
+    }
+    .story-photo {
+      min-height: 540px;
+      background:
+        linear-gradient(0deg, rgba(19,22,18,.35), rgba(19,22,18,.03)),
+        linear-gradient(150deg, transparent 0 36%, rgba(31,43,33,.88) 36.2% 55%, transparent 55.2%),
+        linear-gradient(35deg, transparent 0 42%, rgba(58,70,49,.92) 42.2% 66%, transparent 66.2%),
+        linear-gradient(153deg, transparent 0 51%, #28382f 51.2% 74%, transparent 74.2%),
+        radial-gradient(ellipse at 51% 76%, #a1a077 0 10%, transparent 42%),
+        linear-gradient(#a9aa91, #d0c7a6 58%, #6d7253);
+      position: relative;
+    }
+    .story-photo::after {
+      content: "FIND YOUR OWN WAY";
+      position: absolute;
+      left: 8%;
+      bottom: 30px;
+      color: white;
+      font: 600 14px var(--display);
+      letter-spacing: .2em;
+    }
+    .story-copy { padding: 88px 13% 80px 11%; align-self: center; }
+    .story-copy h2 { margin: 17px 0; font: 600 clamp(44px, 5.3vw, 68px)/.96 var(--display); text-transform: uppercase; }
+    .story-copy p { max-width: 420px; color: #5f6058; font-size: 14px; line-height: 1.85; }
+    .text-link { margin-top: 18px; display: inline-flex; gap: 15px; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
+    .promise { padding: 78px 8%; background: var(--lime); }
+    .promise-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .promise-item { border-left: 1px solid rgba(23,25,21,.28); padding-left: 18px; }
+    .promise-item strong { display: block; font: 600 22px var(--display); text-transform: uppercase; }
+    .promise-item span { display: block; margin-top: 7px; color: #4a5032; font-size: 11px; line-height: 1.6; }
+    .newsletter {
+      padding: 86px 8%;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+    .newsletter h2 { margin: 12px 0 8px; font: 600 clamp(38px, 5vw, 58px)/.95 var(--display); text-transform: uppercase; }
+    .newsletter p { margin: 0; color: #b6b5aa; font-size: 12px; }
+    .signup { width: min(440px, 100%); display: flex; border-bottom: 1px solid #86877d; }
+    .signup input { flex: 1; min-width: 0; padding: 15px 3px; border: 0; outline: 0; background: transparent; color: white; font-size: 12px; }
+    .signup input::placeholder { color: #aaa99e; }
+    .signup button { padding: 0 7px 0 18px; border: 0; background: transparent; color: var(--lime); font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .form-message { min-height: 18px; margin-top: 10px; color: var(--lime); font-size: 11px; }
+    footer { padding: 32px 8%; display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #bbb9ae; background: #10110e; font-size: 10px; }
+    footer .brand { color: var(--paper); }
+    footer .brand-mark { width: 32px; height: 32px; }
+    footer .brand-name { font-size: 20px; }
+    .footer-links { display: flex; gap: 22px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+
+    @media (max-width: 800px) {
+      .nav { height: 72px; padding: 0 5%; }
+      .menu-button { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 20px 5% 25px;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        background: var(--paper);
+        border-top: 1px solid var(--cream);
+      }
+      .nav-links.open { display: flex; }
+      .nav-actions { gap: 12px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 70px 8% 60px; }
+      .hero-art { min-height: 410px; }
+      .hero-art { background-position: center 54%; }
+      .section { padding: 72px 6%; }
+      .product-image { height: 275px; }
+      .pack { transform: scale(.88) rotate(-4deg); }
+      .product-card:nth-child(2) .pack { transform: scale(.88) rotate(3deg); }
+      .product-card:nth-child(3) .pack { transform: scale(.88) rotate(-2deg); }
+      .story { grid-template-columns: 1fr; }
+      .story-photo { min-height: 390px; }
+      .story-copy { padding: 62px 8%; }
+      .promise { padding: 62px 6%; }
+      .promise-grid { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+      .newsletter { padding: 65px 6%; align-items: flex-start; flex-direction: column; gap: 30px; }
+    }
+    @media (max-width: 560px) {
+      .announcement { font-size: 9px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .brand-name { font-size: 22px; }
+      .cart-button { font-size: 10px; }
+      .hero-copy { padding-top: 63px; }
+      h1 { font-size: clamp(64px, 19vw, 92px); }
+      .hero-art { min-height: 330px; }
+      .hero-stamp { width: 82px; height: 82px; font-size: 7px; }
+      .hero-stamp strong { font-size: 20px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .section-heading p { max-width: 360px; }
+      .product-grid { grid-template-columns: 1fr; gap: 35px; }
+      .product-image { height: 335px; }
+      .pack { transform: rotate(-4deg); }
+      .product-card:nth-child(2) .pack { transform: rotate(3deg); }
+      .product-card:nth-child(3) .pack { transform: rotate(-2deg); }
+      .promise-grid { gap: 25px 16px; }
+      .promise-item { padding-left: 12px; }
+      .promise-item strong { font-size: 19px; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; gap: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Free shipping on orders $45+ &nbsp;·&nbsp; Pack light. Snack heavy.</div>
+  <header class="nav">
+    <a class="brand" href="#" aria-label="Switchback Jerky home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 2 46 14.5v19L24 46 2 33.5v-19L24 2Z" fill="#e15b32"/>
+        <path d="m9 30 9-14 6 9 5-7 10 12H9Z" fill="#f3efe4"/>
+        <path d="m20 25 4-6 4 6" fill="none" stroke="#171915" stroke-width="2"/>
+      </svg>
+      <span class="brand-name">SWITCHBACK<span>SMALL BATCH JERKY</span></span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="#shop">Shop jerky</a>
+      <a href="#story">Our trail</a>
+      <a href="#promise">The good stuff</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-button" type="button" aria-label="Shopping bag, 0 items">Bag<span class="cart-count" aria-live="polite">0</span></button>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Good things take the long way</div>
+        <h1>Take<br>the <em>long</em><br>way.</h1>
+        <p>Real beef. Real smoke. No shortcuts. Meet your new favorite trail companion—slow-crafted for the miles that matter.</p>
+        <a class="cta" href="#shop">Find your flavor <span class="arrow">→</span></a>
+        <div class="hero-note">Small batch · Big trail energy · Made to roam</div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Smoky, flame-grilled beef prepared over an open fire">
+        <div class="hero-stamp">SLOW<br><strong>12 HR</strong>SMOKED</div>
+        <div class="side-label">Born for the backroads</div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Made for wherever">
+      <div class="ticker-track" aria-hidden="true">
+        <span>Made for wherever <b>✳</b></span><span>Real beef, no nonsense <b>✳</b></span><span>Good miles. Better bites. <b>✳</b></span><span>Made for wherever <b>✳</b></span><span>Real beef, no nonsense <b>✳</b></span><span>Good miles. Better bites. <b>✳</b></span>
+      </div>
+    </div>
+
+    <section class="section products" id="shop">
+      <div class="section-heading">
+        <div><div class="eyebrow" style="color:var(--orange)">Pick your path</div><h2>Trail-tested<br>flavors.</h2></div>
+        <p>Three trail favorites, one very snackable decision. All made with premium beef and a whole lot of patience.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">Trail favorite</span>
+            <div class="pack"><div class="pack-logo">SWITCHBACK</div><div class="pack-sub">SMALL BATCH JERKY</div><div class="pack-flavor">Smoky<br>Original<small>OAK SMOKED · CLASSIC</small></div><div class="pack-art">⌁</div><div class="pack-weight">BEEF JERKY · 2.5 OZ</div></div>
+          </div>
+          <div class="product-info"><div><h3>Smoky Original</h3><p>Oak-smoked, savory, gone-too-soon.</p></div><div class="product-price">$9</div></div>
+          <button class="add-button" type="button" data-product="Smoky Original">Add to bag <span>＋</span></button>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">A little kick</span>
+            <div class="pack"><div class="pack-logo">SWITCHBACK</div><div class="pack-sub">SMALL BATCH JERKY</div><div class="pack-flavor">High<br>Desert<small>CHILE LIME · BRIGHT</small></div><div class="pack-art">✳</div><div class="pack-weight">BEEF JERKY · 2.5 OZ</div></div>
+          </div>
+          <div class="product-info"><div><h3>High Desert</h3><p>Bright chile, lime, wide-open skies.</p></div><div class="product-price">$9</div></div>
+          <button class="add-button" type="button" data-product="High Desert">Add to bag <span>＋</span></button>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <span class="badge">Sweet heat</span>
+            <div class="pack"><div class="pack-logo">SWITCHBACK</div><div class="pack-sub">SMALL BATCH JERKY</div><div class="pack-flavor">Campfire<br>Heat<small>MAPLE CHIPOTLE · BOLD</small></div><div class="pack-art">♨</div><div class="pack-weight">BEEF JERKY · 2.5 OZ</div></div>
+          </div>
+          <div class="product-info"><div><h3>Campfire Heat</h3><p>Maple sweet with a smoky finish.</p></div><div class="product-price">$9</div></div>
+          <button class="add-button" type="button" data-product="Campfire Heat">Add to bag <span>＋</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-photo" role="img" aria-label="Wild elk standing in a mountain forest"></div>
+      <div class="story-copy">
+        <div class="eyebrow" style="color:var(--orange)">A little more outside</div>
+        <h2>For the<br>long way<br>around.</h2>
+        <p>We started Switchback for the early starts, the wrong turns that turn out right, and the “just five more minutes” kind of days. We make jerky the patient way—because good adventures (and good snacks) are worth taking your time for.</p>
+        <a href="#promise" class="text-link">Get to know us <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="promise" id="promise">
+      <div class="promise-grid">
+        <div class="promise-item"><strong>Real beef</strong><span>Good cuts, responsibly sourced. Nothing to hide.</span></div>
+        <div class="promise-item"><strong>Slow smoked</strong><span>Low and slow is the only way we know.</span></div>
+        <div class="promise-item"><strong>Good ingredients</strong><span>Simple, thoughtful, and easy to pronounce.</span></div>
+        <div class="promise-item"><strong>Ready to roam</strong><span>A little fuel for the places you find.</span></div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <div class="eyebrow">Notes from the trail</div>
+        <h2>Good mail.<br>Great snacks.</h2>
+        <p>New flavors, trail notes, and the occasional good excuse to get outside.</p>
+      </div>
+      <div>
+        <form class="signup" id="signup">
+          <label for="email" class="visually-hidden" style="position:absolute;clip:rect(0,0,0,0)">Email address</label>
+          <input id="email" name="email" type="email" placeholder="Your email address" required>
+          <button type="submit">Count me in →</button>
+        </form>
+        <div class="form-message" id="form-message" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#" aria-label="Switchback Jerky home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 46 14.5v19L24 46 2 33.5v-19L24 2Z" fill="#e15b32"/><path d="m9 30 9-14 6 9 5-7 10 12H9Z" fill="#f3efe4"/><path d="m20 25 4-6 4 6" fill="none" stroke="#171915" stroke-width="2"/></svg>
+      <span class="brand-name">SWITCHBACK<span>SMALL BATCH JERKY</span></span>
+    </a>
+    <div>© <span id="year"></span> Switchback Jerky. Take the long way.</div>
+    <div class="footer-links"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="mailto:hello@switchbackjerky.com">Contact</a></div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open menu");
+        menuButton.textContent = "☰";
+      }
+    });
+
+    let bagCount = 0;
+    const cartButton = document.querySelector(".cart-button");
+    const cartCount = document.querySelector(".cart-count");
+    document.querySelectorAll(".add-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        bagCount += 1;
+        cartCount.textContent = String(bagCount);
+        cartButton.setAttribute("aria-label", `Shopping bag, ${bagCount} ${bagCount === 1 ? "item" : "items"}`);
+        const label = button.querySelector("span");
+        button.firstChild.textContent = "Added to bag ";
+        label.textContent = "✓";
+        window.setTimeout(() => {
+          button.firstChild.textContent = "Add to bag ";
+          label.textContent = "＋";
+        }, 1400);
+      });
+    });
+
+    document.querySelector("#signup").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#form-message").textContent = "You're on the list. See you out there.";
+      event.currentTarget.reset();
+    });
+    document.querySelector("#year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
